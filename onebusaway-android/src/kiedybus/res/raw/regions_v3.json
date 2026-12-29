@@ -7,34 +7,6 @@
       {
         "siriBaseUrl": "",
         "supportsEmbeddedSocial": true,
-        "obaVersionInfo": "1.1.11-SNAPSHOT|1|1|11|SNAPSHOT|6950d86123a7a9e5f12065bcbec0c516f35d86d9",
-        "supportsSiriRealtimeApis": false,
-        "language": "pl_PL",
-        "supportsObaDiscoveryApis": true,
-        "twitterUrl": "",
-        "supportsObaRealtimeApis": true,
-        "bounds": [
-          {
-            "lat": 52.407014,
-            "latSpan": 0.5424609999999994,
-            "lon": 16.926709,
-            "lonSpan": 0.576357999999999
-          }
-        ],
-        "otpBaseUrl": "https://otp.pksonline.pl/otp",
-        "contactEmail": "info@goeuropa.eu",
-        "otpContactEmail": "",
-        "stopInfoUrl": null,
-        "active": true,
-        "facebookUrl": "",
-        "obaBaseUrl": "https://apioba.pksonline.pl/",
-        "id": 1,
-        "experimental": false,
-        "regionName": "PKS Poznań"
-      },
-      {
-        "siriBaseUrl": "",
-        "supportsEmbeddedSocial": true,
         "obaVersionInfo": "2.0.0-SNAPSHOT|2|0|0|SNAPSHOT|",
         "supportsSiriRealtimeApis": false,
         "language": "pl_PL",
@@ -63,62 +35,6 @@
       {
         "siriBaseUrl": "",
         "supportsEmbeddedSocial": true,
-        "obaVersionInfo": "2.0.0-SNAPSHOT|2|0|0|SNAPSHOT|",
-        "supportsSiriRealtimeApis": false,
-        "language": "pl_PL",
-        "supportsObaDiscoveryApis": true,
-        "twitterUrl": "",
-        "supportsObaRealtimeApis": true,
-        "bounds": [
-          {
-            "lat": 52.22903,
-            "latSpan": 0.5424099999999994,
-            "lon": 17.276135,
-            "lonSpan": 0.5763579999999999
-          }
-        ],
-        "otpBaseUrl": "",
-        "contactEmail": "info@goeuropa.eu",
-        "otpContactEmail": "",
-        "stopInfoUrl": null,
-        "active": true,
-        "facebookUrl": "",
-        "obaBaseUrl": "https://obasrodaapi.iplaner.pl/?key=web",
-        "id": 3,
-        "experimental": false,
-        "regionName": "Środa Wlkp."
-      },
-      {
-        "siriBaseUrl": "",
-        "supportsEmbeddedSocial": true,
-        "obaVersionInfo": "2.0.0-SNAPSHOT|2|0|0|SNAPSHOT|",
-        "supportsSiriRealtimeApis": false,
-        "language": "pl_PL",
-        "supportsObaDiscoveryApis": true,
-        "twitterUrl": "",
-        "supportsObaRealtimeApis": true,
-        "bounds": [
-          {
-            "lat": 52.253154,
-            "latSpan": 0.5424609999999994,
-            "lon": 17.090688,
-            "lonSpan": 0.576357999999999
-          }
-        ],
-        "otpBaseUrl": "",
-        "contactEmail": "info@goeuropa.eu",
-        "otpContactEmail": "",
-        "stopInfoUrl": null,
-        "active": true,
-        "facebookUrl": "",
-        "obaBaseUrl": "https://obakombusapi.iplaner.pl?key=web",
-        "id": 4,
-        "experimental": false,
-        "regionName": "Kórnik"
-      },
-      {
-        "siriBaseUrl": "",
-        "supportsEmbeddedSocial": true,
         "obaVersionInfo": "2.5.13-otsf|2|5|13|otsf|d41d8cd98f00b204e9800998ecf8427e",
         "supportsSiriRealtimeApis": false,
         "language": "pl_PL",
@@ -127,10 +43,10 @@
         "supportsObaRealtimeApis": true,
         "bounds": [
           {
-            "lat": 52.407014,
-            "latSpan": 0.5424609999999994,
-            "lon": 16.926709,
-            "lonSpan": 0.576357999999999
+            "lat": 52.30,
+            "latSpan": 2.2,
+            "lon": 17.20,
+            "lonSpan": 3.0
           }
         ],
         "otpBaseUrl": "https://otp.iplaner.pl/otp",
@@ -139,10 +55,10 @@
         "stopInfoUrl": null,
         "active": true,
         "facebookUrl": "",
-        "obaBaseUrl": "https://obaztmapi.iplaner.pl",
+        "obaBaseUrl": "https://obawlkpapi.iplaner.pl",
         "id": 5,
         "experimental": false,
-        "regionName": "ZTM Poznań"
+        "regionName": "Wielkopolska (ZTM Poznan, Kornik, Sroda i PKS Poznan)"
       },
       {
         "siriBaseUrl": "",
@@ -170,7 +86,7 @@
         "obaBaseUrl": "https://obawroclawapi.iplaner.pl",
         "id": 6,
         "experimental": false,
-        "regionName": "MPK Wrocław"
+        "regionName": "Wrocław"
       }
     ]
   }
