@@ -24,5 +24,9 @@
     <!-- The only required override - all branded strings use this automatically -->
     <string name="app_name">KiedyBus</string>
 
+    <!-- Custom website links for KiedyBus -->
+    <string name="about_join_github">Visit our website at https://www.kiedybus.pl</string>
+    <string name="about_join_oba">Find out more about %1$s at https://www.kiedybus.pl</string>
+
     <!-- See src/main/res/strings.xml for more strings you can override here -->
 </resources>

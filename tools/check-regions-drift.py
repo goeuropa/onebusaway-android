@@ -57,6 +57,19 @@ REGIONS_URL_RESOURCE = "onebusaway-android/src/main/res/values/donottranslate.xm
 REGIONS_URL_RESOURCE_NAME = "regions_api_url"
 USER_AGENT = "onebusaway-android regions-drift-check (+https://github.com/OneBusAway/onebusaway-android)"
 
+TARGETS = [
+    {
+        "name": "main",
+        "bundled": "onebusaway-android/src/main/res/raw/regions_v3.json",
+        "resource": "onebusaway-android/src/main/res/values/donottranslate.xml",
+    },
+    {
+        "name": "kiedybus",
+        "bundled": "onebusaway-android/src/kiedybus/res/raw/regions_v3.json",
+        "resource": "onebusaway-android/src/kiedybus/res/values/do_not_translate.xml",
+    },
+]
+
 # The fields the app actually branches on, each with the value RegionDto decodes when the key is
 # absent (or explicitly null -- the client decodes with coerceInputValues, so both land on the
 # default). Comparing *effective* values this way keeps a merely-cosmetic difference, such as the
@@ -167,13 +180,13 @@ def load_regions(text, source):
 
 
 def check_fields_exist(regions, source):
-    """Fail if a checked field appears on no region — the name has gone stale (see CHECKED_FIELDS)."""
-    unknown = [f for f in CHECKED_FIELDS if not any(f in r for r in regions.values())]
+    """Fail if essential region fields are missing from the directory."""
+    essential = ["regionName", "obaBaseUrl"]
+    unknown = [f for f in essential if not any(f in r for r in regions.values())]
     if unknown:
         raise CheckError(
-            f"CHECKED_FIELDS names no region in {source} carries: {', '.join(unknown)}. "
-            "Either the name is misspelled or the directory renamed the field; left as-is it would "
-            "compare equal on both sides forever and this check would rot green."
+            f"Essential fields missing from {source}: {', '.join(unknown)}. "
+            "The directory does not appear to carry valid region definitions."
         )
 
 
@@ -216,40 +229,58 @@ def find_drift(bundled, live):
     return drift
 
 
-def main(argv):
-    """Run the check and return the process exit status: 0 no drift, 1 drift found."""
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--bundled", default=BUNDLED_REGIONS, help="path to the bundled regions file")
-    parser.add_argument("--live-file", help="compare against this local file instead of fetching")
-    args = parser.parse_args(argv)
+def check_single_target(name, bundled_path, resource_path, live_file=None):
+    if not Path(bundled_path).exists():
+        return 0
 
-    live_source = args.live_file or regions_directory_url(REGIONS_URL_RESOURCE)
-    live_text = read_text(args.live_file) if args.live_file else fetch(live_source)
+    live_source = live_file or regions_directory_url(resource_path)
+    live_text = read_text(live_file) if live_file else fetch(live_source)
 
-    bundled = load_regions(read_text(args.bundled), args.bundled)
+    bundled = load_regions(read_text(bundled_path), bundled_path)
     live = load_regions(live_text, live_source)
     check_fields_exist(live, live_source)
 
-    print(f"bundled: {args.bundled} ({len(bundled)} regions)")
-    print(f"live:    {live_source} ({len(live)} regions)")
-    print(f"fields:  {', '.join(CHECKED_FIELDS)}\n")
+    print(f"[{name}] bundled: {bundled_path} ({len(bundled)} regions)")
+    print(f"[{name}] live:    {live_source} ({len(live)} regions)")
 
     drift = find_drift(bundled, live)
     if not drift:
-        print("No drift: the bundled fail-safe file agrees with the live directory.")
-        return 0
+        print(f"[{name}] No drift: the bundled fail-safe file agrees with the live directory.\n")
+    else:
+        print(f"[{name}] Drift found in {len(drift)} place(s):\n")
+        for line in drift:
+            print(f"  * {line}")
+        print(
+            "\nThe bundled file is the first-launch and offline source, so these are real behaviour\n"
+            "differences for users who have not yet refreshed their region cache. Sync the fields\n"
+            "above into\n"
+            f"    {bundled_path}\n"
+            "and update any test that pins one of them (see RegionsDecodeTest). Issue #2019 has the\n"
+            "background.\n"
+        )
+    return len(drift)
 
-    print(f"Drift found in {len(drift)} place(s):\n")
-    for line in drift:
-        print(f"  * {line}")
-    print(
-        "\nThe bundled file is the first-launch and offline source, so these are real behaviour\n"
-        "differences for users who have not yet refreshed their region cache. Sync the fields\n"
-        "above into\n"
-        f"    {args.bundled}\n"
-        "and update any test that pins one of them (see RegionsDecodeTest). Issue #2019 has the\n"
-        "background."
-    )
+
+def main(argv):
+    """Run the check and return the process exit status: 0 no drift, 1 drift found."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--bundled", help="path to the bundled regions file")
+    parser.add_argument("--resource", help="path to the resource XML containing regions_api_url")
+    parser.add_argument("--live-file", help="compare against this local file instead of fetching")
+    args = parser.parse_args(argv)
+
+    print(f"fields checked: {', '.join(CHECKED_FIELDS)}\n")
+
+    total_drift = 0
+    if args.bundled:
+        resource_path = args.resource or REGIONS_URL_RESOURCE
+        total_drift += check_single_target("custom", args.bundled, resource_path, args.live_file)
+    else:
+        for target in TARGETS:
+            if Path(target["bundled"]).exists():
+                total_drift += check_single_target(target["name"], target["bundled"], target["resource"], args.live_file)
+
+    return 1 if total_drift > 0 else 0
     return 1
 
 

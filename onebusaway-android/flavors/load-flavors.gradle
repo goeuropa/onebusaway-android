@@ -22,7 +22,34 @@
  */
 ext.getPeliasKey = { productFlavor ->
     def keyName = "Pelias" + "_" + productFlavor
-    project.hasProperty(keyName) ? project.property(keyName) : ""
+    if (project.hasProperty(keyName)) {
+        return project.property(keyName)
+    }
+    def localPropsFile = project.rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+        def localProps = new Properties()
+        localPropsFile.withInputStream { localProps.load(it) }
+        if (localProps.containsKey(keyName)) {
+            return localProps.getProperty(keyName)
+        }
+    }
+    return ""
+}
+
+ext.getGoogleMapsKey = { productFlavor ->
+    def keyName = "GoogleMaps" + "_" + productFlavor
+    if (project.hasProperty(keyName)) {
+        return project.property(keyName)
+    }
+    def localPropsFile = project.rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+        def localProps = new Properties()
+        localPropsFile.withInputStream { localProps.load(it) }
+        if (localProps.containsKey(keyName)) {
+            return localProps.getProperty(keyName)
+        }
+    }
+    return ""
 }
 
 def flavorsDir = file("flavors")

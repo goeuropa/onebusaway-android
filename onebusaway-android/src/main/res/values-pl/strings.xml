@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">KiedyBus</string>
+    <string name="app_name">OneBusAway</string>
 
     <!-- Navigation Drawer -->
     <string name="navdrawer_item_starred_stops">Ulubione przystanki</string>
@@ -82,7 +82,7 @@
     <string name="main_never_ask_again">Nigdy nie pytaj ponownie</string>
     <string name="main_never_show_again">Nigdy nie pokazuj ponownie</string>
     <string name="no_location_permission">Nie można uzyskać Twojej lokalizacji. Przyznaj aplikacji uprawnienia do lokalizacji w ustawieniach systemowych.</string>
-    <string name="main_waiting_for_location">Próba naprawienia Twojej lokalizacji&#8230;</string>
+    <string name="main_waiting_for_location">Ustalanie Twojej lokalizacji&#8230;</string>
 	<string name="map_outside_service_area">Poza obszarem obsługiwanym przez %1$s</string>
     <string name="map_view_service_area">Zobacz obszar obsługiwany</string>
 
@@ -518,7 +518,7 @@
 
     <string name="preferences_oba_api_servername_title">Serwer API %1$s</string>
     <string name="preferences_oba_api_servername_summary">Określa serwer używany w wywołaniach API %1$s</string>
-    <string name="preferences_oba_api_servername_hint">example.KiedyBus.org</string>
+    <string name="preferences_oba_api_servername_hint">example.onebusaway.org</string>
     <string name="preferences_otp_api_servername_title">Serwer API OpenTripPlanner</string>
     <string name="preferences_otp_api_servername_summary">Określa serwer używany w wywołaniach API OpenTripPlanner
     </string>
@@ -711,8 +711,8 @@
     <string name="about_image_credits_header">Zdjęcia:</string>
     <string name="about_image_credits_intro">Dziękujemy projektantom, którzy stworzyli obrazy wykorzystywane w ikonach pojazdów, które zostały przesłane do Noun Project na licencji CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/us/):</string>
     <string name="about_join_header">Dołącz do podróży: Współtwórz naszą aplikację!</string>
-    <string name="about_join_github">Odwiedź naszą stronę internetową https://www.kiedybus.pl</string>
-    <string name="about_join_oba">Dowiedz się więcej o %1$s na stronie https://www.kiedybus.pl</string>
+    <string name="about_join_github">Odwiedź nasz projekt na GitHubie pod adresem https://github.com/OneBusAway/onebusaway-android</string>
+    <string name="about_join_oba">Dowiedz się więcej o projekcie open-source %1$s na stronie https://onebusaway.org</string>
     <string name="about_thanks_material_icons">Szczególne podziękowania dla Google za wizualnie oszałamiające ikony designu materiałowego (https://github.com/google/material-design-icons), które dodają elegancji naszej aplikacji. Ich hojność w udostępnieniu tych ikon na licencji Apache v2.0 (https://www.apache.org/licenses/LICENSE-2.0) znacznie wzbogaciła nasze doświadczenie użytkownika.</string>
     <string name="about_thanks_amcharts">Specjalne podziękowania dla amcharts za darmowe ikony pogody w formacie SVG (https://www.amcharts.com/free-animated-svg-weather-icons/), te ikony są udostępnione na licencji Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).</string>
     <string name="about_outro">Odkrywaj naszą aplikację i rozpocznij płynną podróż z %1$s!</string>
