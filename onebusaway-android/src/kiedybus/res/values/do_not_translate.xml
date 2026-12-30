@@ -30,5 +30,9 @@
     <string name="powered_by_oba_url">https://www.kiedybus.pl</string>
     <string name="open_source_github">https://www.kiedybus.pl</string>
 
+    <!-- Override feedback and issue-report emails for KiedyBus -->
+    <string name="ri_app_feedback_email">info@goeuropa.eu</string>
+    <string name="ri_static_user_email">info@goeuropa.eu</string>
+
     <!-- See src/main/res/do_not_translate.xml for more strings you can override here -->
 </resources>
