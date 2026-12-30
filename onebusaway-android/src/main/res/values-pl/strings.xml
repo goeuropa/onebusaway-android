@@ -274,6 +274,10 @@
     <!-- Route Info -->
     <string name="route_info_no_shape_data">Przepraszamy, informacje na mapie nie są dostępne dla tej trasy.
     </string>
+    <string name="route_header_select_direction">Wybierz kierunek</string>
+    <string name="route_header_all_directions">Wszystkie kierunki</string>
+    <string name="route_header_frame_route">Dopasuj trasę na mapie</string>
+    <string name="route_direction_unnamed">Inny kierunek</string>
 
     <!-- My stops/routes -->
     <string name="my_recent_title">Ostatnie</string>
