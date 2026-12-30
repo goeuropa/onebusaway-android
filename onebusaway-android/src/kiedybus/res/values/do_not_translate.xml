@@ -26,5 +26,9 @@
     <!-- KiedyBus custom regions API -->
     <string name="regions_api_url">https://kiedybus.pl/regions-v3.json</string>
 
+    <!-- Override links to point to KiedyBus website instead of OneBusAway / GitHub -->
+    <string name="powered_by_oba_url">https://www.kiedybus.pl</string>
+    <string name="open_source_github">https://www.kiedybus.pl</string>
+
     <!-- See src/main/res/do_not_translate.xml for more strings you can override here -->
 </resources>
