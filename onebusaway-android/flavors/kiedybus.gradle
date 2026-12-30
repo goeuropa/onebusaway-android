@@ -11,6 +11,7 @@ android.productFlavors {
     kiedybus {
         dimension "brand"
         applicationId "pl.kiedybus.android" // Unique listing of this brand on app store
+        versionCode 209 // Fallback above current Play Store versionCode (208) when Play API credentials aren't configured
         // Overrides the defaultConfig `onebusaway` deep-link scheme with this brand's own, matching
         // OneBusAway for iOS. BuildConfig.DEEP_LINK_SCHEME is derived from it (see build.gradle.kts).
         manifestPlaceholders = [databaseAuthority: applicationId.toString() + '.provider',
